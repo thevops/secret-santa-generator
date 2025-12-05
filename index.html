@@ -1,49 +1,51 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secret Santa Generator</title>
+    <title>Generator Świętego Mikołaja</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🎅 Secret Santa Generator</h1>
-            <p class="subtitle">Create random gift assignments for your group</p>
+            <h1>🎅 Generator Świętego Mikołaja</h1>
+            <p class="subtitle">Utwórz losowe przydziały prezentów dla swojej grupy</p>
         </header>
 
         <section class="input-section">
-            <label for="names-input">Enter participant names (one per line)</label>
+            <label for="names-input">Wprowadź imiona uczestników (jedno na linię)</label>
             <textarea
                 id="names-input"
-                placeholder="jenny&#10;john&#10;mum&#10;dad&#10;grand father"
+                placeholder="jan&#10;anna&#10;mama&#10;tata&#10;dziadek"
                 rows="8"
             ></textarea>
             <div class="error-message" id="error-message"></div>
-            <button id="generate-btn" class="btn btn-primary">Generate Assignments</button>
+            <button id="generate-btn" class="btn btn-primary">Generuj Przydziały</button>
         </section>
 
         <section class="results-section" id="results-section" style="display: none;">
-            <h2>Your Secret Santa Assignments</h2>
+            <h2>Twoje Przydziały Świętego Mikołaja</h2>
             <div class="results-container" id="results-container"></div>
             <div class="results-actions">
-                <button id="redraw-btn" class="btn btn-secondary">Re-draw</button>
-                <button id="copy-btn" class="btn btn-secondary">Copy Results</button>
+                <button id="redraw-btn" class="btn btn-secondary">Losuj Ponownie</button>
+                <button id="copy-btn" class="btn btn-secondary">Kopiuj Wyniki</button>
             </div>
             <div class="success-message" id="success-message"></div>
         </section>
 
         <section class="rule-section">
-            <p class="rule-text">📋 <strong>Rule:</strong> No one will be assigned to give a gift to themselves.</p>
+            <p class="rule-text">📋 <strong>Zasada:</strong> Nikt nie zostanie przydzielony do wręczenia prezentu samemu sobie.</p>
         </section>
 
         <footer>
-            <p>🎄 Happy Holidays! 🎄</p>
+            <p>🎄 Wesołych Świąt! 🎄</p>
+            <div class="language-switcher">
+                <a href="en.html" class="lang-btn">English</a>
+            </div>
         </footer>
     </div>
 
     <script src="script.js"></script>
 </body>
 </html>
-

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Santa Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎅 Secret Santa Generator</h1>
+            <p class="subtitle">Create random gift assignments for your group</p>
+        </header>
+
+        <section class="input-section">
+            <label for="names-input">Enter participant names (one per line)</label>
+            <textarea
+                id="names-input"
+                placeholder="jenny&#10;john&#10;mum&#10;dad&#10;grand father"
+                rows="8"
+            ></textarea>
+            <div class="error-message" id="error-message"></div>
+            <button id="generate-btn" class="btn btn-primary">Generate Assignments</button>
+        </section>
+
+        <section class="results-section" id="results-section" style="display: none;">
+            <h2>Your Secret Santa Assignments</h2>
+            <div class="results-container" id="results-container"></div>
+            <div class="results-actions">
+                <button id="redraw-btn" class="btn btn-secondary">Re-draw</button>
+                <button id="copy-btn" class="btn btn-secondary">Copy Results</button>
+            </div>
+            <div class="success-message" id="success-message"></div>
+        </section>
+
+        <section class="rule-section">
+            <p class="rule-text">📋 <strong>Rule:</strong> No one will be assigned to give a gift to themselves.</p>
+        </section>
+
+        <footer>
+            <p>🎄 Happy Holidays! 🎄</p>
+            <div class="language-switcher">
+                <a href="index.html" class="lang-btn">Polski</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

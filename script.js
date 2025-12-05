@@ -2,6 +2,36 @@
 let currentAssignments = [];
 let currentNames = [];
 
+// Detect language from HTML lang attribute
+const currentLang = document.documentElement.lang || 'en';
+
+// Translations
+const translations = {
+    en: {
+        errorNoNames: 'Please enter at least one name.',
+        errorMinParticipants: 'You need at least 2 participants for Secret Santa.',
+        errorDuplicateNames: 'All names must be unique. Please remove duplicates.',
+        successCopy: 'Results copied to clipboard!',
+        errorCopyFailed: 'Failed to copy. Please select and copy manually.',
+        errorGenerateFirst: 'Please generate assignments first.',
+        errorNoAssignments: 'No assignments to copy. Please generate assignments first.'
+    },
+    pl: {
+        errorNoNames: 'Proszę wprowadzić przynajmniej jedno imię.',
+        errorMinParticipants: 'Potrzebujesz przynajmniej 2 uczestników dla Świętego Mikołaja.',
+        errorDuplicateNames: 'Wszystkie imiona muszą być unikalne. Proszę usunąć duplikaty.',
+        successCopy: 'Wyniki skopiowane do schowka!',
+        errorCopyFailed: 'Nie udało się skopiować. Proszę wybrać i skopiować ręcznie.',
+        errorGenerateFirst: 'Proszę najpierw wygenerować przydziały.',
+        errorNoAssignments: 'Brak przydziałów do skopiowania. Proszę najpierw wygenerować przydziały.'
+    }
+};
+
+// Get translation function
+function t(key) {
+    return translations[currentLang]?.[key] || translations.en[key] || key;
+}
+
 // DOM elements
 const namesInput = document.getElementById('names-input');
 const generateBtn = document.getElementById('generate-btn');
@@ -33,14 +63,14 @@ function validateInput(names) {
     if (names.length === 0) {
         return {
             valid: false,
-            message: 'Please enter at least one name.'
+            message: t('errorNoNames')
         };
     }
 
     if (names.length === 1) {
         return {
             valid: false,
-            message: 'You need at least 2 participants for Secret Santa.'
+            message: t('errorMinParticipants')
         };
     }
 
@@ -49,7 +79,7 @@ function validateInput(names) {
     if (uniqueNames.size !== names.length) {
         return {
             valid: false,
-            message: 'All names must be unique. Please remove duplicates.'
+            message: t('errorDuplicateNames')
         };
     }
 
@@ -167,7 +197,7 @@ async function copyToClipboard(assignments) {
 
     try {
         await navigator.clipboard.writeText(text);
-        showSuccessMessage('Results copied to clipboard!');
+        showSuccessMessage(t('successCopy'));
     } catch (err) {
         // Fallback for older browsers
         const textArea = document.createElement('textarea');
@@ -178,9 +208,9 @@ async function copyToClipboard(assignments) {
         textArea.select();
         try {
             document.execCommand('copy');
-            showSuccessMessage('Results copied to clipboard!');
+            showSuccessMessage(t('successCopy'));
         } catch (err) {
-            showErrorMessage('Failed to copy. Please select and copy manually.');
+            showErrorMessage(t('errorCopyFailed'));
         }
         document.body.removeChild(textArea);
     }
@@ -248,7 +278,7 @@ function handleGenerate() {
  */
 function handleRedraw() {
     if (currentNames.length === 0) {
-        showErrorMessage('Please generate assignments first.');
+        showErrorMessage(t('errorGenerateFirst'));
         return;
     }
 
@@ -267,7 +297,7 @@ function handleRedraw() {
  */
 function handleCopy() {
     if (currentAssignments.length === 0) {
-        showErrorMessage('No assignments to copy. Please generate assignments first.');
+        showErrorMessage(t('errorNoAssignments'));
         return;
     }
 
